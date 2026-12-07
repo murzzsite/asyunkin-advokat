@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://murzzsite.github.io/asyunkin-advokat/sitemap.xml
+Sitemap: https://xn--80aqflcu2fo.xn--p1ai/sitemap.xml
