@@ -111,10 +111,16 @@ const LEAD_ENDPOINT = 'https://lead-relay.leestygpt.workers.dev/lead/JJH7BX742C'
     } catch (err) {
       console.error(err);
       label.textContent = 'Заявка не ушла автоматически';
-      const msg = 'Заявка с сайта. Имя: ' + payload.name + '. Контакт: ' + payload.contact +
-        '. Город: ' + (payload.city || '') + (payload.comment ? '. Ситуация: ' + payload.comment : '');
-      status.innerHTML = 'Не получилось отправить заявку напрямую. Отправьте её в Telegram одним касанием: <a href="https://t.me/AdvAsiunkinDG?text=' +
-        encodeURIComponent(msg) + '" target="_blank" rel="noopener">отправить заявку в Telegram</a>. Текст уже готов, останется нажать «Отправить».';
+      const link = document.createElement('a');
+      link.href = 'https://t.me/AdvAsiunkinDG';
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.textContent = 'написать адвокату в Telegram';
+      status.replaceChildren(
+        'Заявка не отправилась. Данные остались в форме. Можно повторить отправку или ',
+        link,
+        ' и согласовать время консультации.'
+      );
     } finally {
       clearTimeout(timer);
       setTimeout(() => { label.textContent = orig; sync(); }, 3000);
